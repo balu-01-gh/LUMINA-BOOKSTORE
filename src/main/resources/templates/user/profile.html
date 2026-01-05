@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout (~{::section})}">
+
+<body>
+    <section>
+        <div class="profile-container" style="max-width: 800px; margin: 4rem auto; padding: 2rem;">
+            <div class="profile-card"
+                style="background: var(--surface); padding: 3rem; border-radius: 24px; border: 1px solid var(--border); box-shadow: var(--shadow);">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <i class="fas fa-user-circle"
+                        style="font-size: 5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h1 th:text="${user.fullName}">User Full Name</h1>
+                    <p th:text="${user.email}" style="color: var(--text-muted);">email@example.com</p>
+                </div>
+
+                <div class="profile-details" style="display: grid; gap: 2rem;">
+                    <div style="padding: 1.5rem; border-bottom: 1px solid var(--border);">
+                        <label style="color: var(--text-muted); font-size: 0.9rem; display: block;">Username</label>
+                        <span th:text="${user.username}" style="font-size: 1.1rem; font-weight: 600;">username</span>
+                    </div>
+                    <div style="padding: 1.5rem; border-bottom: 1px solid var(--border);">
+                        <label style="color: var(--text-muted); font-size: 0.9rem; display: block;">Account Role</label>
+                        <span th:text="${user.role}"
+                            style="font-size: 1.1rem; font-weight: 600; color: var(--primary);">ROLE_USER</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; display: flex; gap: 1rem; justify-content: center;">
+                    <a th:href="@{/orders}" class="btn btn-primary">View My Orders</a>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn btn-outline" style="color: #e74c3c;">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

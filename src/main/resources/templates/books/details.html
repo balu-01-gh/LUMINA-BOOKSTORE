@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout (~{::section})}">
+
+<body>
+    <section>
+        <div class="book-details-container"
+            style="max-width: 1200px; margin: 4rem auto; padding: 0 2rem; display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem;">
+            <div class="book-detail-image">
+                <img th:src="${book.imageUrl ?: '/images/placeholder-book.jpg'}" th:alt="${book.title}"
+                    style="width: 100%; border-radius: 20px; box-shadow: var(--shadow);">
+            </div>
+            <div class="book-detail-info">
+                <nav class="breadcrumb" style="margin-bottom: 2rem; color: var(--text-muted);">
+                    <a th:href="@{/}">Home</a> / <a th:href="@{/books}">Catalog</a> / <span
+                        th:text="${book.title}">Title</span>
+                </nav>
+                <h1 th:text="${book.title}" style="font-size: 3rem; margin-bottom: 1rem;">Book Title</h1>
+                <p class="author-link" style="font-size: 1.2rem; color: var(--primary); margin-bottom: 2rem;">
+                    by <span th:text="${book.author.name}">Author</span>
+                </p>
+
+                <div class="rating-summary" style="margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+                    <div class="stars" style="color: #f1c40f;">
+                        <i th:each="i : ${#numbers.sequence(1, 5)}"
+                            th:class="${averageRating >= i ? 'fas fa-star' : (averageRating >= i - 0.5 ? 'fas fa-star-half-alt' : 'far fa-star')}"></i>
+                    </div>
+                    <span th:text="${averageRating + ' / 5.0 (' + book.reviews.size() + ' Reviews)'}"
+                        style="color: var(--text-muted);">
+                        0.0 / 5.0 (0 Reviews)</span>
+                </div>
+
+                <p th:text="${book.description}"
+                    style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 3rem;">
+                    Description...
+                </p>
+
+                <div class="purchase-box"
+                    style="background: var(--surface); padding: 2rem; border-radius: 16px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
+                    <div class="price-info">
+                        <span style="display: block; color: var(--text-muted); font-size: 0.9rem;">Price</span>
+                        <span th:text="'$' + ${book.price}" style="font-size: 2rem; font-weight: 700;">$0.00</span>
+                    </div>
+                    <div class="actions" style="display: flex; gap: 1rem;">
+                        <form th:action="@{/cart/add}" method="post">
+                            <input type="hidden" name="bookId" th:value="${book.id}">
+                            <button type="submit" class="btn btn-primary" style="padding: 1rem 2.5rem;">Add to
+                                Cart</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="book-meta"
+                    style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; color: var(--text-muted);">
+                    <p><strong>ISBN:</strong> <span th:text="${book.isbn}">ISBN</span></p>
+                    <p><strong>Category:</strong> <span th:text="${book.category.name}">Category</span></p>
+                    <p><strong>Stock:</strong> <span th:text="${book.stock > 0 ? 'In Stock' : 'Out of Stock'}"
+                            th:style="${book.stock > 0 ? 'color: #2ecc71;' : 'color: #e74c3c;'}">Status</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="related-books" style="max-width: 1200px; margin: 6rem auto;">
+            <div class="section-title">
+                <h2>Users Also Bought</h2>
+            </div>
+            <div class="book-grid">
+                <div th:each="related : ${relatedBooks}" class="book-card">
+                    <div class="book-image">
+                        <img th:src="${related.imageUrl ?: '/images/placeholder-book.jpg'}" th:alt="${related.title}">
+                    </div>
+                    <div class="book-info">
+                        <a th:href="@{/books/{id}(id=${related.id})}" class="book-title"
+                            th:text="${related.title}">Title</a>
+                        <span class="book-author" th:text="${related.author.name}">Author</span>
+                        <div class="book-footer">
+                            <span class="book-price" th:text="'$' + ${related.price}">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-section" style="max-width: 1200px; margin: 6rem auto; padding: 0 2rem;">
+            <div class="section-title">
+                <h2>User Reviews</h2>
+                <a href="#review-form" class="btn btn-outline">Write a Review</a>
+            </div>
+            <div class="reviews-list" style="display: grid; gap: 2rem; margin-top: 2rem;">
+                <div th:if="${book.reviews.empty}" style="text-align: center; padding: 4rem; color: var(--text-muted);">
+                    <i class="fas fa-comment-slash" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                    <p>No reviews yet. Be the first to share your thoughts!</p>
+                </div>
+                <div th:each="review : ${book.reviews}" class="review-card"
+                    style="background: var(--surface); padding: 2rem; border-radius: 12px; border: 1px solid var(--border);">
+                    <div class="review-header"
+                        style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <div class="user-info">
+                            <strong th:text="${review.user.fullName}">User Name</strong>
+                            <div class="stars" style="color: #f1c40f; font-size: 0.8rem;">
+                                <i th:each="i : ${#numbers.sequence(1, review.rating)}" class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <span th:text="${#temporals.format(review.createdAt, 'MMM dd, yyyy')}"
+                            style="color: var(--text-muted); font-size: 0.8rem;">Date</span>
+                    </div>
+                    <p th:text="${review.comment}">Comment content...</p>
+                </div>
+            </div>
+            <div id="review-form" class="write-review-section"
+                style="max-width: 800px; margin: 6rem auto; padding: 3rem; background: var(--surface); border-radius: 20px; border: 1px solid var(--border);">
+                <div sec:authorize="isAuthenticated()">
+                    <h2 style="margin-bottom: 2rem; text-align: center;">Share Your Thoughts</h2>
+                    <form th:action="@{/reviews/add}" method="post" style="display: grid; gap: 1.5rem;">
+                        <input type="hidden" name="bookId" th:value="${book.id}">
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem;">Rating</label>
+                            <select name="rating"
+                                style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--background); color: white;">
+                                <option value="5">5 Stars - Excellent</option>
+                                <option value="4">4 Stars - Very Good</option>
+                                <option value="3">3 Stars - Good</option>
+                                <option value="2">2 Stars - Fair</option>
+                                <option value="1">1 Star - Poor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem;">Comment</label>
+                            <textarea name="comment" rows="4" placeholder="What did you think of this book?" required
+                                style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--background); color: white;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </form>
+                </div>
+                <div sec:authorize="isAnonymous()" style="text-align: center; padding: 2rem;">
+                    <h2 style="margin-bottom: 1rem;">Want to share your thoughts?</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Please login to leave a review for this
+                        book.</p>
+                    <a th:href="@{/login}" class="btn btn-primary">Login to Review</a>
+                </div>
+            </div>
+    </section>
+</body>
+
+</html>

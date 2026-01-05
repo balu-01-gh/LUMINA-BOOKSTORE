@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout (~{::section})}">
+
+<body>
+    <section>
+        <div class="catalog-header"
+            style="background: var(--surface); padding: 4rem 2rem; text-align: center; margin-bottom: 4rem;">
+            <h1 th:text="${query != null} ? |Search Results for '${query}'| : (${categoryName} ?: 'Our Collection')"
+                style="font-size: 3rem; margin-bottom: 1rem;">Catalog</h1>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                Browse through our carefully curated selection of masterpieces. From timeless classics to modern
+                bestsellers.
+            </p>
+        </div>
+
+        <div class="catalog-container"
+            style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 250px 1fr; gap: 3rem;">
+            <aside class="filters" style="padding: 0 2rem;">
+                <div class="filter-group" style="margin-bottom: 3rem;">
+                    <h3
+                        style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; display: inline-block;">
+                        Categories</h3>
+                    <ul style="display: grid; gap: 0.8rem;">
+                        <li><a th:href="@{/books}" th:class="${categoryId == null ? 'active-filter' : ''}">All Books</a>
+                        </li>
+                        <li th:each="cat : ${categories}">
+                            <a th:href="@{/categories/{id}(id=${cat.id})}" th:text="${cat.name}">Category</a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <div class="catalog-main">
+                <div th:if="${books.empty}" style="text-align: center; padding: 6rem;">
+                    <i class="fas fa-search" style="font-size: 4rem; color: var(--border); margin-bottom: 2rem;"></i>
+                    <h2>No books found</h2>
+                    <p style="color: var(--text-muted);">Try adjusting your search or filters.</p>
+                </div>
+
+                <div class="book-grid" style="padding: 0; width: 100%;">
+                    <div th:each="book : ${books}" class="book-card">
+                        <div class="book-image">
+                            <img th:src="${book.imageUrl ?: '/images/placeholder-book.jpg'}" th:alt="${book.title}">
+                            <span class="book-badge" th:text="${book.category.name}">Category</span>
+                        </div>
+                        <div class="book-info">
+                            <a th:href="@{/books/{id}(id=${book.id})}" class="book-title" th:text="${book.title}">Book
+                                Title</a>
+                            <span class="book-author" th:text="${book.author.name}">Author Name</span>
+                            <div class="book-footer">
+                                <span class="book-price" th:text="'$' + ${book.price}">$19.99</span>
+                                <form th:action="@{/cart/add}" method="post">
+                                    <input type="hidden" name="bookId" th:value="${book.id}">
+                                    <button type="submit" class="btn btn-primary btn-sm"><i
+                                            class="fas fa-plus"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

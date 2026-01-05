@@ -1,0 +1,30 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.bookstore:online-bookstore >-------------------
+[INFO] Building Online Bookstore 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ online-bookstore ---
+[INFO] Deleting D:\bookstore\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ online-bookstore ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 12 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ online-bookstore ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 29 source files with javac [debug release 17] to target\classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  15.484 s
+[INFO] Finished at: 2026-01-05T23:06:56+05:30
+[INFO] ------------------------------------------------------------------------

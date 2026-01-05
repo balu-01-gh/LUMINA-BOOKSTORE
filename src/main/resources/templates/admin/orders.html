@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout (~{::section})}">
+
+<body>
+    <section>
+        <div class="admin-container" style="max-width: 1200px; margin: 4rem auto; padding: 0 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                <h1 style="font-size: 2.5rem;">Order Management</h1>
+                <a th:href="@{/admin}" class="btn btn-outline">Back to Inventory</a>
+            </div>
+
+            <div class="book-list-table"
+                style="background: var(--surface); border-radius: 20px; border: 1px solid var(--border); overflow: hidden;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="background: rgba(255, 255, 255, 0.05);">
+                        <tr>
+                            <th style="padding: 1.5rem; text-align: left;">Order ID</th>
+                            <th style="padding: 1.5rem; text-align: left;">Customer</th>
+                            <th style="padding: 1.5rem; text-align: left;">Total</th>
+                            <th style="padding: 1.5rem; text-align: left;">Status</th>
+                            <th style="padding: 1.5rem; text-align: left;">Date</th>
+                            <th style="padding: 1.5rem; text-align: left;">Items</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="order : ${orders}" style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 1.5rem;" th:text="'#' + ${order.id}">#1</td>
+                            <td style="padding: 1.5rem;">
+                                <strong th:text="${order.user.fullName}">Customer</strong><br>
+                                <span th:text="${order.shippingAddress}"
+                                    style="font-size: 0.8rem; color: var(--text-muted);">Address</span>
+                            </td>
+                            <td th:text="'$' + ${order.totalAmount}" style="padding: 1.5rem; font-weight: 700;">$0.00
+                            </td>
+                            <td style="padding: 1.5rem;">
+                                <span th:text="${order.status}"
+                                    style="padding: 4px 12px; border-radius: 50px; background: rgba(46, 204, 113, 0.2); color: #2ecc71; font-size: 0.8rem;">Completed</span>
+                            </td>
+                            <td th:text="${#temporals.format(order.orderDate, 'MMM dd, yyyy')}"
+                                style="padding: 1.5rem;">
+                                Jan 01</td>
+                            <td style="padding: 1.5rem;">
+                                <ul style="margin: 0; padding: 0; list-style: none;">
+                                    <li th:each="item : ${order.items}"
+                                        th:text="${item.quantity + 'x ' + item.book.title}"
+                                        style="font-size: 0.8rem; color: var(--text-muted);">Book Title</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

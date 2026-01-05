@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+    th:fragment="layout(content)">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaBooks | Modern Online Bookstore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/images/logo.png}">
+</head>
+
+<body class="dark-theme">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a th:href="@{/}" class="logo">
+                <span class="logo-accent">Lumina</span>Books
+            </a>
+            <div class="search-bar">
+                <form th:action="@{/books/search}" method="get">
+                    <input type="text" name="query" id="searchInput" placeholder="Search for books, authors..." required
+                        autocomplete="off">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                    <div id="searchResults" class="search-results-dropdown"></div>
+                </form>
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/books}">Catalog</a></li>
+                <li><a th:href="@{/categories}">Categories</a></li>
+                <li sec:authorize="isAuthenticated()">
+                    <a th:href="@{/cart}" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" th:text="${cartItemCount}">0</span>
+                    </a>
+                </li>
+                <li sec:authorize="isAnonymous()">
+                    <a th:href="@{/login}" class="btn btn-outline">Login</a>
+                </li>
+                <li sec:authorize="isAuthenticated()" class="user-menu">
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            <i class="fas fa-user-circle"></i>
+                            <span th:text="${#authentication.name}">User</span>
+                        </button>
+                        <div class="dropdown-content">
+                            <a th:href="@{/profile}">My Profile</a>
+                            <a th:href="@{/orders}">My Orders</a>
+                            <a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">Admin Panel</a>
+                            <form th:action="@{/logout}" method="post">
+                                <button type="submit" class="logout-btn">Logout</button>
+                            </form>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main th:replace="${content}">
+        <!-- Page content goes here -->
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>LuminaBooks</h3>
+                <p>Curating the best stories for the modern reader.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <a th:href="@{/books}">Best Sellers</a>
+                    <a th:href="@{/books}">New Releases</a>
+                    <a th:href="@{/books}">Deals</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a th:href="@{/about}">Help Center</a>
+                    <a th:href="@{/shipping}">Shipping</a>
+                    <a th:href="@{/returns}">Returns</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuminaBooks. All rights reserved. Designed with <i class="fas fa-heart"
+                    style="color: #ff4757;"></i></p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout (~{::section})}">
+
+<body>
+    <section>
+        <div class="hero">
+            <h1 class="animate-fade">Discover Your Next <br> Great Adventure</h1>
+            <p class="animate-fade" style="animation-delay: 0.2s; color: var(--text-muted); font-size: 1.2rem;">
+                Explore thousands of books across hundreds of categories, curated just for you.
+            </p>
+            <div class="animate-fade" style="animation-delay: 0.4s; margin-top: 2rem;">
+                <a th:href="@{/books}" class="btn btn-primary">Browse Catalog</a>
+                <a th:href="@{/register}" class="btn btn-outline" style="margin-left: 1rem;">Join Community</a>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Featured Books</h2>
+            <a th:href="@{/books}" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="book-grid">
+            <div th:each="book : ${featuredBooks}" class="book-card animate-fade">
+                <div class="book-image">
+                    <img th:src="${book.imageUrl ?: '/images/placeholder-book.jpg'}" th:alt="${book.title}">
+                    <span class="book-badge" th:text="${book.category.name}">Category</span>
+                </div>
+                <div class="book-info">
+                    <a th:href="@{/books/{id}(id=${book.id})}" class="book-title" th:text="${book.title}">Book Title</a>
+                    <span class="book-author" th:text="${book.author.name}">Author Name</span>
+                    <div class="book-footer">
+                        <span class="book-price" th:text="'$' + ${book.price}">$19.99</span>
+                        <form th:action="@{/cart/add}" method="post">
+                            <input type="hidden" name="bookId" th:value="${book.id}">
+                            <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${personalizedBooks != null and !personalizedBooks.empty}">
+            <div class="section-title">
+                <h2>Recommended For You</h2>
+            </div>
+            <div class="book-grid">
+                <div th:each="book : ${personalizedBooks}" class="book-card animate-fade">
+                    <div class="book-image">
+                        <img th:src="${book.imageUrl ?: '/images/placeholder-book.jpg'}" th:alt="${book.title}">
+                        <span class="book-badge">Suggested</span>
+                    </div>
+                    <div class="book-info">
+                        <a th:href="@{/books/{id}(id=${book.id})}" class="book-title" th:text="${book.title}">Book
+                            Title</a>
+                        <span class="book-author" th:text="${book.author.name}">Author Name</span>
+                        <div class="book-footer">
+                            <span class="book-price" th:text="'$' + ${book.price}">$19.99</span>
+                            <form th:action="@{/cart/add}" method="post">
+                                <input type="hidden" name="bookId" th:value="${book.id}">
+                                <button type="submit" class="btn btn-primary btn-sm"><i
+                                        class="fas fa-plus"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="newsletter section-title"
+            style="flex-direction: column; align-items: center; text-align: center; margin-top: 6rem; background: var(--surface); padding: 4rem; border-radius: 20px;">
+            <h2>Join Our Newsletter</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Get weekly book recommendations and exclusive
+                deals delivered to your inbox.</p>
+            <form style="display: flex; gap: 1rem; width: 100%; max-width: 500px;">
+                <input type="email" placeholder="Enter your email"
+                    style="flex: 1; padding: 0.8rem 1.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--background); color: white;">
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+</body>
+
+</html>

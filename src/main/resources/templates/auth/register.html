@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout (~{::section})}">
+
+<body>
+    <section>
+        <div class="auth-container"
+            style="max-width: 500px; margin: 6rem auto; padding: 3rem; background: var(--surface); border-radius: 24px; border: 1px solid var(--border); box-shadow: var(--shadow);">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Join Lumina</h1>
+                <p style="color: var(--text-muted);">Create your account to start your journey.</p>
+            </div>
+
+            <form th:action="@{/register}" th:object="${user}" method="post" style="display: grid; gap: 1.5rem;">
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Full Name</label>
+                    <input type="text" th:field="*{fullName}" required
+                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--background); color: white; outline: none;"
+                        placeholder="e.g. John Doe">
+                </div>
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Username</label>
+                    <input type="text" th:field="*{username}" required
+                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--background); color: white; outline: none;">
+                </div>
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Email Address</label>
+                    <input type="email" th:field="*{email}" required
+                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--background); color: white; outline: none;"
+                        placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Password</label>
+                    <input type="password" th:field="*{password}" required
+                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--background); color: white; outline: none;">
+                </div>
+                <button type="submit" class="btn btn-primary"
+                    style="padding: 1rem; width: 100%; margin-top: 1rem;">Create Account</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 2rem; color: var(--text-muted);">
+                Already have an account? <a th:href="@{/login}" style="color: var(--primary); font-weight: 600;">Login
+                    here</a>
+            </p>
+        </div>
+    </section>
+</body>
+
+</html>

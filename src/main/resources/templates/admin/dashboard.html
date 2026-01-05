@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout (~{::section})}">
+
+<body>
+    <section>
+        <div class="admin-container" style="max-width: 1200px; margin: 4rem auto; padding: 0 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                <h1 style="font-size: 2.5rem;">Catalog Management</h1>
+                <a th:href="@{/admin/books/add}" class="btn btn-primary">Add New Book</a>
+            </div>
+
+            <div class="admin-stats"
+                style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4rem;">
+                <div
+                    style="background: var(--surface); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Total Books</span>
+                    <h2 th:text="${totalBooks}" style="font-size: 2.5rem; color: var(--primary);">0</h2>
+                </div>
+                <div
+                    style="background: var(--surface); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Confirmed Orders</span>
+                    <h2 th:text="${totalOrders}" style="font-size: 2.5rem; color: #2ecc71;">0</h2>
+                </div>
+                <div
+                    style="background: var(--surface); padding: 2rem; border-radius: 16px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <a th:href="@{/admin/orders}" class="btn btn-outline"
+                        style="width: 100%; text-align: center;">Manage Orders</a>
+                </div>
+            </div>
+
+            <div class="book-list-table"
+                style="background: var(--surface); border-radius: 20px; border: 1px solid var(--border); overflow: hidden;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="background: rgba(255, 255, 255, 0.05);">
+                        <tr>
+                            <th style="padding: 1.5rem; text-align: left;">Title</th>
+                            <th style="padding: 1.5rem; text-align: left;">Author</th>
+                            <th style="padding: 1.5rem; text-align: left;">Category</th>
+                            <th style="padding: 1.5rem; text-align: left;">Price</th>
+                            <th style="padding: 1.5rem; text-align: left;">Stock</th>
+                            <th style="padding: 1.5rem; text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="book : ${books}" style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 1.5rem;">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <img th:src="${book.imageUrl ?: '/images/placeholder-book.jpg'}"
+                                        style="width: 32px; height: 48px; object-fit: cover; border-radius: 4px;">
+                                    <strong th:text="${book.title}">Title</strong>
+                                </div>
+                            </td>
+                            <td th:text="${book.author.name}" style="padding: 1.5rem;">Author</td>
+                            <td th:text="${book.category.name}" style="padding: 1.5rem;">Category</td>
+                            <td th:text="'$' + ${book.price}" style="padding: 1.5rem;">$0.00</td>
+                            <td th:text="${book.stock}" style="padding: 1.5rem;">0</td>
+                            <td
+                                style="padding: 1.5rem; text-align: center; display: flex; justify-content: center; gap: 1rem;">
+                                <a th:href="@{/admin/books/edit/{id}(id=${book.id})}" style="color: var(--primary);"><i
+                                        class="fas fa-edit"></i></a>
+                                <form th:action="@{/admin/books/delete/{id}(id=${book.id})}" method="post"
+                                    style="display: inline;">
+                                    <button type="submit"
+                                        style="background: none; border: none; color: #e74c3c; cursor: pointer;"
+                                        onclick="return confirm('Are you sure?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout (~{::section})}">
+
+<body>
+    <section>
+        <div class="orders-container" style="max-width: 1000px; margin: 4rem auto; padding: 0 2rem;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 3rem;">My Orders</h1>
+
+            <div th:if="${orders.empty}"
+                style="text-align: center; padding: 6rem; background: var(--surface); border-radius: 20px; border: 1px solid var(--border);">
+                <i class="fas fa-box-open" style="font-size: 4rem; color: var(--border); margin-bottom: 2rem;"></i>
+                <h2>No orders yet</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">When you buy books, they will appear here.</p>
+                <a th:href="@{/books}" class="btn btn-primary">Start Shopping</a>
+            </div>
+
+            <div th:each="order : ${orders}" class="order-card"
+                style="background: var(--surface); padding: 2rem; border-radius: 20px; border: 1px solid var(--border); margin-bottom: 2rem;">
+                <div class="order-header"
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                    <div>
+                        <span style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Order
+                            Number</span>
+                        <h3 th:text="'#' + ${order.id}">#000</h3>
+                    </div>
+                    <div style="text-align: right;">
+                        <span th:text="${#temporals.format(order.orderDate, 'MMM dd, yyyy')}"
+                            style="display: block; color: var(--text-muted);">Dec 24, 2023</span>
+                        <span class="status-badge" th:text="${order.status}"
+                            style="background: rgba(46, 204, 113, 0.1); color: #2ecc71; padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 700;">COMPLETED</span>
+                    </div>
+                </div>
+
+                <div class="order-items-mini" style="display: grid; gap: 1rem;">
+                    <div th:each="item : ${order.items}"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <img th:src="${item.book.imageUrl ?: '/images/placeholder-book.jpg'}"
+                                style="width: 40px; height: 60px; object-fit: cover; border-radius: 4px;">
+                            <div>
+                                <strong th:text="${item.book.title}">Book Title</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);"
+                                    th:text="'Qty: ' + ${item.quantity}">Qty: 1</p>
+                            </div>
+                        </div>
+                        <span th:text="'$' + ${item.priceAtPurchase}">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="order-footer"
+                    style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        <i class="fas fa-map-marker-alt"></i> <span th:text="${order.shippingAddress}">Address</span>
+                    </p>
+                    <div style="font-size: 1.2rem;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Total:</span>
+                        <strong th:text="'$' + ${order.totalAmount}">$0.00</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
