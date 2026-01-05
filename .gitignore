@@ -41,3 +41,6 @@ Thumbs.db
 startup_output.txt
 final_run.txt
 implementation_plan.md
+
+# Configuration
+src/main/resources/application.properties

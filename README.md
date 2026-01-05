@@ -79,7 +79,7 @@ LuminaBooks is a modern, high-performance online bookstore designed for a premiu
 
 ## 👤 Admin Credentials
 - **Username**: `admin`
-- **Password**: `admin123`
+- **Password**: (See `application.properties`)
 
 ---
 

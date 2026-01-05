@@ -26,6 +26,9 @@ public class DataInitializer implements CommandLineRunner {
         private final UserRepository userRepository;
         private final PasswordEncoder passwordEncoder;
 
+        @org.springframework.beans.factory.annotation.Value("${spring.security.user.password:admin123}")
+        private String adminPassword;
+
         @Override
         public void run(String... args) throws Exception {
                 if (userRepository.count() > 0)
@@ -34,7 +37,7 @@ public class DataInitializer implements CommandLineRunner {
                 // Create Admin and Test User
                 User admin = User.builder()
                                 .username("admin")
-                                .password(passwordEncoder.encode("admin123"))
+                                .password(passwordEncoder.encode(adminPassword))
                                 .email("admin@lumina.com")
                                 .fullName("System Administrator")
                                 .role("ROLE_ADMIN")
