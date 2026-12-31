@@ -17,6 +17,12 @@ public class CategoryController {
     private final BookService bookService;
     private final CategoryRepository categoryRepository;
 
+    @GetMapping
+    public String listCategories(Model model) {
+        model.addAttribute("categories", categoryRepository.findAll());
+        return "categories/list";
+    }
+
     @GetMapping("/{id}")
     public String listByCategory(@PathVariable Long id, Model model) {
         Category category = categoryRepository.findById(id).orElseThrow();

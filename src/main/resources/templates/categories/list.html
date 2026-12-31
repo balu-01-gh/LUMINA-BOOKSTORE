@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout (~{::section})}">
+
+<body>
+    <section>
+        <header class="category-header">
+            <h1>Browse Categories</h1>
+            <p>Explore books by the subjects and stories you enjoy.</p>
+        </header>
+
+        <div th:if="${categories.empty}" class="category-header">
+            <h2>No categories available</h2>
+            <p>Check back later for more books.</p>
+        </div>
+
+        <div th:unless="${categories.empty}" class="category-grid">
+            <a th:each="category : ${categories}"
+                th:href="@{/categories/{id}(id=${category.id})}"
+                class="category-card">
+                <span class="category-card-icon" aria-hidden="true">
+                    <i class="fas fa-book-open"></i>
+                </span>
+                <h2 th:text="${category.name}">Category name</h2>
+                <p th:text="${category.description ?: 'Discover books in this category.'}">
+                    Discover books in this category.
+                </p>
+                <span class="category-card-link">
+                    Browse books <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </span>
+            </a>
+        </div>
+    </section>
+</body>
+
+</html>

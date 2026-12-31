@@ -19,7 +19,7 @@ public class SecurityConfig {
                                                 .requestMatchers("/", "/login", "/books/**", "/categories/**",
                                                                 "/search/**", "/css/**", "/js/**", "/images/**",
                                                                 "/register", "/api/**", "/about", "/shipping",
-                                                                "/returns")
+                                                                "/returns", "/error")
                                                 .permitAll()
                                                 .requestMatchers("/admin/**").hasRole("ADMIN")
                                                 .anyRequest().authenticated())

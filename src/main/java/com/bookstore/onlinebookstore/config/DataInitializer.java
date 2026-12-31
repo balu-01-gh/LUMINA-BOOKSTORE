@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -26,32 +27,29 @@ public class DataInitializer implements CommandLineRunner {
         private final UserRepository userRepository;
         private final PasswordEncoder passwordEncoder;
 
-        @org.springframework.beans.factory.annotation.Value("${spring.security.user.password:admin123}")
+        @org.springframework.beans.factory.annotation.Value("${app.bootstrap.admin-password:}")
         private String adminPassword;
 
         @Override
-        public void run(String... args) throws Exception {
-                if (userRepository.count() > 0)
+        public void run(String... args) {
+                if (userRepository.count() == 0) {
+                        if (!StringUtils.hasText(adminPassword) || adminPassword.length() < 12) {
+                                throw new IllegalStateException(
+                                                "Set BOOKSTORE_ADMIN_PASSWORD to at least 12 characters before starting with an empty database");
+                        }
+                        User admin = User.builder()
+                                        .username("admin")
+                                        .password(passwordEncoder.encode(adminPassword))
+                                        .email("admin@lumina.com")
+                                        .fullName("System Administrator")
+                                        .role("ROLE_ADMIN")
+                                        .build();
+                        userRepository.save(admin);
+                }
+
+                if (bookRepository.count() > 0) {
                         return;
-
-                // Create Admin and Test User
-                User admin = User.builder()
-                                .username("admin")
-                                .password(passwordEncoder.encode(adminPassword))
-                                .email("admin@lumina.com")
-                                .fullName("System Administrator")
-                                .role("ROLE_ADMIN")
-                                .build();
-                userRepository.save(admin);
-
-                User user = User.builder()
-                                .username("john")
-                                .password(passwordEncoder.encode("password"))
-                                .email("john@example.com")
-                                .fullName("John Doe")
-                                .role("ROLE_USER")
-                                .build();
-                userRepository.save(user);
+                }
 
                 // Create Categories
                 Category fiction = Category.builder().name("Fiction")
